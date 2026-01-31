@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eight AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff4fa3;--purple:#9b5cff;--dark:#070712;--glass:rgba(255,255,255,.08)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter;background:radial-gradient(circle at top,#1b1b3a,#050510);color:#fff;display:flex;height:100vh}
+.sidebar{width:280px;background:linear-gradient(180deg,#0f0f24,#080814);padding:20px;display:flex;flex-direction:column;gap:20px}
+.logo{font-family:Orbitron;font-size:2rem;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#ff7ac8,#b28dff,#ffd1ea);-webkit-background-clip:text;color:transparent;text-shadow:0 0 30px rgba(255,122,200,1)}
+.section h4{margin:0 0 8px;font-size:.85rem;opacity:.7}
+.history-item{padding:8px 10px;border-radius:10px;background:var(--glass);margin-bottom:6px;font-size:.85rem}
+.support a{display:flex;gap:8px;color:#fff;text-decoration:none;font-size:.85rem;margin-bottom:6px}
+.owner{margin-top:auto;font-size:.8rem;opacity:.8}
+.owner span{color:var(--pink)}
+.main{flex:1;display:flex;flex-direction:column}
+.banner{height:120px;background:url('https://imgur.com/X6RjWyW.png') center/cover;display:flex;align-items:center;padding:20px;position:relative}
+.banner::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.3))}
+.banner h1{position:relative;font-family:Orbitron;font-size:3rem;letter-spacing:4px;background:linear-gradient(90deg,#ff7ac8,#b28dff,#ffd1ea);-webkit-background-clip:text;color:transparent}
+.welcome{text-align:center;padding:24px;border-bottom:1px solid rgba(255,255,255,.1)}
+.chat{flex:1;padding:20px;overflow:auto;display:flex;flex-direction:column}
+.msg{max-width:70%;padding:12px 16px;border-radius:16px;margin-bottom:12px}
+.user{background:linear-gradient(135deg,#ff4fa3,#ff77b7);align-self:flex-end}
+.ai{background:linear-gradient(135deg,#1c1c3a,#2a2a55);border:1px solid rgba(255,255,255,.1);display:flex;gap:10px;align-self:flex-start}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#9b5cff,#ff4fa3);display:flex;align-items:center;justify-content:center}
+.input{display:flex;gap:10px;padding:15px;border-top:1px solid rgba(255,255,255,.1)}
+.input input{flex:1;background:var(--glass);border:none;border-radius:20px;padding:12px;color:#fff}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:none;background:linear-gradient(135deg,#ff4fa3,#9b5cff);color:#fff;font-size:1.2rem;cursor:pointer}
+.typing{padding-left:20px;font-size:.85rem;opacity:.7}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="logo">Eight AI</div>
+<div class="section"><h4>Chat History</h4><div class="history-item">New Chat</div></div>
+<div class="section support">
+<h4>Support</h4>
+<a href="https://discord.gg/bgQe75kVqX" target="_blank">🟣 Discord</a>
+<a href="mailto:warriorabhi525@gmail.com">📧 warriorabhi525@gmail.com</a>
+</div>
+<div class="owner">A vision by <span>Abhijot Singh</span></div>
+</aside>
+
+
+<div class="main">
+<div class="banner"><h1>Eight AI</h1></div>
+<div class="welcome"><h2>Hello 👋</h2><p>Welcome to Eight AI — intelligence designed for the next era.</p></div>
+<div class="chat" id="chat"></div>
+<div class="typing" id="typing" style="display:none">Eight AI is thinking… ✨</div>
+<div class="input">
+<button class="icon-btn">＋</button>
+<input id="input" placeholder="Ask anything…" />
+<button class="icon-btn" onclick="send()">➤</button>
+</div>
+</div>
+
+
+<script>
+const chat=document.getElementById('chat');
+const input=document.getElementById('input');
+const typing=document.getElementById('typing');
+
+
+async function send(){
+const text=input.value.trim();
+if(!text) return;
+chat.innerHTML+=`<div class='msg user'>${text}</div>`;
+input.value=''; typing.style.display='block';
+const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+const data=await res.json();
+typing.style.display='none';
+chat.innerHTML+=`<div class='msg ai'><div class='avatar'>🤖</div><div>${data.reply}</div></div>`;
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+</html>
